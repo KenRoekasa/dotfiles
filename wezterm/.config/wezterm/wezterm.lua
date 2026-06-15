@@ -20,6 +20,10 @@ config.send_composed_key_when_right_alt_is_pressed = false
 -- Window
 config.window_padding = { left = 4, right = 4, top = 4, bottom = 4 }
 
+-- Confirm before closing window (clicking X, Ctrl+W, etc) when any pane
+-- is busy. Set to "AlwaysPrompt" if you want a prompt even with no procs.
+config.window_close_confirmation = "AlwaysPrompt"
+
 -- Keys: pane splitting and navigation (mirrors vim-tmux-navigator)
 local act = wezterm.action
 
