@@ -1,0 +1,8 @@
+#!/bin/sh
+# tmux-resurrect post-save hook: map session:window.pane -> claude session id.
+map=~/.local/share/tmux/resurrect/claude-sessions.txt
+out=$(tmux list-panes -a -F '#{session_name}:#{window_index}.#{pane_index} #{pane_current_command} #{@claude_session}' 2>/dev/null \
+  | awk '$2=="claude" && $3!="" {print $1, $3}')
+# never clobber the map with nothing (e.g. a save during shutdown)
+[ -n "$out" ] && printf '%s\n' "$out" > "$map.tmp" && mv "$map.tmp" "$map"
+exit 0

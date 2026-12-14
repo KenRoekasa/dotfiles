@@ -13,7 +13,7 @@ sudo npm install -g tree-sitter-cli
 
 echo "==> Stowing dotfiles..."
 cd "$DOTFILES_DIR"
-stow tmux nvim wezterm bash
+stow tmux nvim wezterm bash bin
 
 echo "==> Installing latest fzf binary..."
 FZF_LATEST=$(curl -s https://api.github.com/repos/junegunn/fzf/releases/latest | grep '"tag_name"' | cut -d'"' -f4)

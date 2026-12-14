@@ -1,0 +1,16 @@
+#!/bin/bash
+# Mirror every new tmux paste buffer into the X clipboard.
+# Needed because gnome-terminal (VTE 0.70) ignores OSC 52, so tmux's own clipboard
+# forwarding (and Claude Code's copy via `tmux load-buffer -w`) never arrives.
+# tmux 3.3a has no buffer-changed hook/notification, so poll the newest buffer.
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/tmux-clip-bridge.lock"
+flock -n 9 || exit 0
+export DISPLAY="${DISPLAY:-:1}"
+last=$(tmux list-buffers -F '#{buffer_created}#{buffer_name}#{buffer_size}' 2>/dev/null | head -1)
+while tmux has-session 2>/dev/null; do
+  sleep 0.3
+  cur=$(tmux list-buffers -F '#{buffer_created}#{buffer_name}#{buffer_size}' 2>/dev/null | head -1)
+  [ -n "$cur" ] && [ "$cur" != "$last" ] || continue
+  last=$cur
+  tmux save-buffer - 2>/dev/null | xsel --clipboard --input 9>&-
+done

@@ -6,6 +6,7 @@
 |---------|-------------|
 | `nvim`  | Neovim config (NvChad, LSP, DAP, Copilot, etc.) |
 | `tmux`  | Tmux config with TPM and Dracula theme |
+| `bin`   | `~/.local/bin` helpers: tmux→X clipboard bridge, Claude session restore for tmux-resurrect |
 | `wezterm` | WezTerm terminal config |
 | `bash`  | Bash config |
 | `vim`   | Vim config |
@@ -36,7 +37,7 @@ This will stow all packages and bootstrap lazy.nvim and TPM automatically.
 Alternatively, stow manually:
 
 ```bash
-cd ~/dotfiles && stow tmux nvim wezterm bash
+cd ~/dotfiles && stow tmux nvim wezterm bash bin
 ```
 
 This creates the following symlinks:
